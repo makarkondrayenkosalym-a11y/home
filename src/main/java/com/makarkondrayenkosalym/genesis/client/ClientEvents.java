@@ -14,6 +14,7 @@ import org.lwjgl.glfw.GLFW;
 @Mod.EventBusSubscriber(modid = GenesisMod.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class ClientEvents {
     private static long lastForwardTap = 0L;
+    private static boolean lastBoostState = false;
 
     private ClientEvents() {}
 
@@ -21,7 +22,19 @@ public final class ClientEvents {
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player == null || minecraft.screen != null || minecraft.getConnection() == null) return;
+        if (minecraft.player == null || minecraft.getConnection() == null) {
+            lastBoostState = false;
+            return;
+        }
+
+        boolean wantsBoost = minecraft.screen == null
+                && ClientModEvents.BOOST != null && ClientModEvents.BOOST.isDown();
+        if (wantsBoost != lastBoostState) {
+            GenesisMod.CHANNEL.sendToServer(new AbilityPacket(
+                    wantsBoost ? PlayerPowers.ACTION_BOOST_ON : PlayerPowers.ACTION_BOOST_OFF));
+            lastBoostState = wantsBoost;
+        }
+        if (minecraft.screen != null) return;
 
         if (ClientModEvents.FLIGHT != null && ClientModEvents.FLIGHT.consumeClick()) {
             GenesisMod.CHANNEL.sendToServer(new AbilityPacket(PlayerPowers.ACTION_FLIGHT));
@@ -29,8 +42,11 @@ public final class ClientEvents {
         if (ClientModEvents.LASER != null && ClientModEvents.LASER.consumeClick()) {
             GenesisMod.CHANNEL.sendToServer(new AbilityPacket(PlayerPowers.ACTION_LASER));
         }
-        if (ClientModEvents.THERMAL != null && ClientModEvents.THERMAL.consumeClick()) {
-            GenesisMod.CHANNEL.sendToServer(new AbilityPacket(PlayerPowers.ACTION_THERMAL));
+        if (ClientModEvents.CYCLE_UTILITY != null && ClientModEvents.CYCLE_UTILITY.consumeClick()) {
+            GenesisMod.CHANNEL.sendToServer(new AbilityPacket(PlayerPowers.ACTION_CYCLE_UTILITY));
+        }
+        if (ClientModEvents.USE_UTILITY != null && ClientModEvents.USE_UTILITY.consumeClick()) {
+            GenesisMod.CHANNEL.sendToServer(new AbilityPacket(PlayerPowers.ACTION_USE_UTILITY));
         }
         if (ClientModEvents.DASH != null && ClientModEvents.DASH.consumeClick()) {
             GenesisMod.CHANNEL.sendToServer(new AbilityPacket(PlayerPowers.ACTION_DASH));

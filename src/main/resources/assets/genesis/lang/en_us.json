@@ -1,0 +1,21 @@
+{
+  "item.genesis.unstable_serum": "Unstable Serum",
+  "item.genesis.unstable_serum.tooltip": "An intermediate genetic compound. Stabilize it in a reactor.",
+  "item.genesis.genesis_serum": "GENESIS Serum",
+  "item.genesis.genesis_serum.tooltip": "An experimental compound that permanently changes your body.",
+  "item.genesis.genesis_serum.tooltip2": "Right-click to unlock superpowers",
+  "block.genesis.genetic_reactor": "Genetic Reactor",
+  "message.genesis.already_empowered": "The serum is already active in your body.",
+  "message.genesis.powers_received": "GENESIS ACTIVATED. YOU ARE MORE THAN HUMAN.",
+  "message.genesis.reactor_missing": "Required: Golden Apple, Amethyst Shard and Nether Star.",
+  "message.genesis.serum_created": "GENESIS Serum stabilized!",
+  "key.categories.genesis": "Genesis — Superpowers",
+  "key.genesis.flight": "Toggle Flight",
+  "key.genesis.laser": "Laser Vision",
+  "key.genesis.thermal": "Thermal Vision",
+  "key.genesis.dash": "Supersonic Dash",
+  "advancements.genesis.root.title": "Project GENESIS",
+  "advancements.genesis.root.description": "Create a serum that changes everything.",
+  "advancements.genesis.become_god.title": "I AM GOD",
+  "advancements.genesis.become_god.description": "You accepted the GENESIS serum. The world feels too small now."
+}

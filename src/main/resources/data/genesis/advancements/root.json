@@ -1,0 +1,14 @@
+{
+  "display": {
+    "icon": { "item": "genesis:unstable_serum" },
+    "title": { "translate": "advancements.genesis.root.title" },
+    "description": { "translate": "advancements.genesis.root.description" },
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": { "trigger": "minecraft:impossible" }
+  }
+}

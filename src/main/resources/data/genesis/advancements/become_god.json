@@ -1,0 +1,15 @@
+{
+  "display": {
+    "icon": { "item": "genesis:genesis_serum" },
+    "title": { "translate": "advancements.genesis.become_god.title" },
+    "description": { "translate": "advancements.genesis.become_god.description" },
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "became_god": { "trigger": "minecraft:impossible" }
+  }
+}

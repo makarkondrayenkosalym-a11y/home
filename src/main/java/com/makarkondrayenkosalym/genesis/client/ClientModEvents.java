@@ -1,0 +1,31 @@
+package com.makarkondrayenkosalym.genesis.client;
+
+import com.makarkondrayenkosalym.genesis.GenesisMod;
+import net.minecraft.client.KeyMapping;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.api.distmarker.Dist;
+import org.lwjgl.glfw.GLFW;
+
+@Mod.EventBusSubscriber(modid = GenesisMod.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public final class ClientModEvents {
+    public static KeyMapping FLIGHT;
+    public static KeyMapping LASER;
+    public static KeyMapping THERMAL;
+    public static KeyMapping DASH;
+
+    private ClientModEvents() {}
+
+    @SubscribeEvent
+    public static void registerKeys(RegisterKeyMappingsEvent event) {
+        FLIGHT = new KeyMapping("key.genesis.flight", GLFW.GLFW_KEY_LEFT_CONTROL, "key.categories.genesis");
+        LASER = new KeyMapping("key.genesis.laser", GLFW.GLFW_KEY_R, "key.categories.genesis");
+        THERMAL = new KeyMapping("key.genesis.thermal", GLFW.GLFW_KEY_G, "key.categories.genesis");
+        DASH = new KeyMapping("key.genesis.dash", GLFW.GLFW_KEY_X, "key.categories.genesis");
+        event.register(FLIGHT);
+        event.register(LASER);
+        event.register(THERMAL);
+        event.register(DASH);
+    }
+}

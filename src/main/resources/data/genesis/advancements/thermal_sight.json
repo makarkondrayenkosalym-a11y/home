@@ -1,0 +1,12 @@
+{
+  "parent": "genesis:root",
+  "display": {
+    "icon": { "item": "minecraft:spyglass" },
+    "title": { "translate": "advancements.genesis.thermal_sight.title" },
+    "description": { "translate": "advancements.genesis.thermal_sight.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": { "thermal_sight": { "trigger": "minecraft:impossible" } }
+}

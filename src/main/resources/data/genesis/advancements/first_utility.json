@@ -1,0 +1,12 @@
+{
+  "parent": "genesis:root",
+  "display": {
+    "icon": { "item": "minecraft:nether_star" },
+    "title": { "translate": "advancements.genesis.first_utility.title" },
+    "description": { "translate": "advancements.genesis.first_utility.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": { "first_utility": { "trigger": "minecraft:impossible" } }
+}

@@ -1,4 +1,5 @@
 {
+  "parent": "genesis:root",
   "display": {
     "icon": { "item": "genesis:genesis_serum" },
     "title": { "translate": "advancements.genesis.become_god.title" },

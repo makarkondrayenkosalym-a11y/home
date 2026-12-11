@@ -43,18 +43,18 @@ jobs:
           gradle-version: '8.8'
 
       - name: Build Forge mod
-        run: gradle --no-daemon build
+        run: gradle --no-daemon clean build
 
       - name: Publish JAR to repository
         run: |
           JAR_FILE="$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*sources*' | head -n 1)"
           test -n "$JAR_FILE"
-          cp "$JAR_FILE" Genesis-Superpowers-1.0.0.jar
+          cp "$JAR_FILE" Genesis-Superpowers-1.1.0.jar
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Genesis-Superpowers-1.0.0.jar
+          git add Genesis-Superpowers-1.1.0.jar
           if ! git diff --cached --quiet; then
-            git commit -m "Publish Genesis Superpowers 1.0.0 JAR"
+            git commit -m "Publish Genesis Superpowers 1.1.0 JAR [skip ci]"
             git push
           fi
 
@@ -64,7 +64,7 @@ jobs:
       - name: Upload mod and sources
         uses: actions/upload-artifact@v4
         with:
-          name: Genesis-Superpowers-1.0.0-Forge-1.20.1
+          name: Genesis-Superpowers-1.1.0-Forge-1.20.1
           path: |
             build/libs/*.jar
             Genesis-Superpowers-source.zip

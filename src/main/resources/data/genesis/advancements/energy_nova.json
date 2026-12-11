@@ -1,0 +1,12 @@
+{
+  "parent": "genesis:first_utility",
+  "display": {
+    "icon": { "item": "minecraft:fire_charge" },
+    "title": { "translate": "advancements.genesis.energy_nova.title" },
+    "description": { "translate": "advancements.genesis.energy_nova.description" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": { "energy_nova": { "trigger": "minecraft:impossible" } }
+}

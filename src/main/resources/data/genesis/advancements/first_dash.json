@@ -1,0 +1,12 @@
+{
+  "parent": "genesis:root",
+  "display": {
+    "icon": { "item": "minecraft:firework_rocket" },
+    "title": { "translate": "advancements.genesis.first_dash.title" },
+    "description": { "translate": "advancements.genesis.first_dash.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": { "first_dash": { "trigger": "minecraft:impossible" } }
+}

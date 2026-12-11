@@ -1,0 +1,12 @@
+{
+  "parent": "genesis:root",
+  "display": {
+    "icon": { "item": "minecraft:feather" },
+    "title": { "translate": "advancements.genesis.first_flight.title" },
+    "description": { "translate": "advancements.genesis.first_flight.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": { "first_flight": { "trigger": "minecraft:impossible" } }
+}

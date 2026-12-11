@@ -1,0 +1,12 @@
+{
+  "parent": "genesis:first_utility",
+  "display": {
+    "icon": { "item": "minecraft:goat_horn" },
+    "title": { "translate": "advancements.genesis.sonic_roar.title" },
+    "description": { "translate": "advancements.genesis.sonic_roar.description" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": { "sonic_roar": { "trigger": "minecraft:impossible" } }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "genesis:root",
+  "display": {
+    "icon": { "item": "minecraft:slime_block" },
+    "title": { "translate": "advancements.genesis.super_jump.title" },
+    "description": { "translate": "advancements.genesis.super_jump.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": { "super_jump": { "trigger": "minecraft:impossible" } }
+}

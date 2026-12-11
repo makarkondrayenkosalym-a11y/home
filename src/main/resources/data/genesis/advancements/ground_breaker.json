@@ -1,0 +1,12 @@
+{
+  "parent": "genesis:root",
+  "display": {
+    "icon": { "item": "minecraft:stone_pickaxe" },
+    "title": { "translate": "advancements.genesis.ground_breaker.title" },
+    "description": { "translate": "advancements.genesis.ground_breaker.description" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": { "ground_breaker": { "trigger": "minecraft:impossible" } }
+}

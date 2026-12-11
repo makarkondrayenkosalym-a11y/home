@@ -116,7 +116,7 @@ public final class PlayerPowers {
                 boolean enabled = !data.getBoolean(THERMAL);
                 data.putBoolean(THERMAL, enabled);
                 player.serverLevel().playSound(null, player.blockPosition(),
-                        enabled ? SoundEvents.ENDERMAN_TELEPORT : SoundEvents.NOTE_BLOCK_CHIME,
+                        enabled ? SoundEvents.ENDERMAN_TELEPORT.value() : SoundEvents.NOTE_BLOCK_CHIME.value(),
                         SoundSource.PLAYERS, 0.6F, enabled ? 1.5F : 0.85F);
             }
             case ACTION_DASH -> dash(player);

@@ -31,6 +31,7 @@ public final class PowerEvents {
             var motion = player.getDeltaMovement();
             player.setDeltaMovement(motion.x, motion.y * 2.0D, motion.z);
             player.hasImpulse = true;
+            PlayerPowers.awardSuperJump(player);
         }
     }
 

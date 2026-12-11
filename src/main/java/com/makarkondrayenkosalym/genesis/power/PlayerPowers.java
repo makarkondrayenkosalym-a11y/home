@@ -382,8 +382,8 @@ public final class PlayerPowers {
                 if (player instanceof ServerPlayer serverPlayer) serverPlayer.onUpdateAbilities();
             }
             float targetSpeed = data.getBoolean(BOOST) ? BOOST_FLIGHT_SPEED : CREATIVE_FLIGHT_SPEED;
-            if (Math.abs(abilities.flyingSpeed - targetSpeed) > 0.0005F) {
-                abilities.flyingSpeed = targetSpeed;
+            if (Math.abs(abilities.getFlyingSpeed() - targetSpeed) > 0.0005F) {
+                abilities.setFlyingSpeed(targetSpeed);
                 if (player instanceof ServerPlayer serverPlayer) serverPlayer.onUpdateAbilities();
             }
         } else if (data.getBoolean(BOOST)) {
@@ -602,9 +602,9 @@ public final class PlayerPowers {
         level.sendParticles(AURA_RED, eyes.x, eyes.y, eyes.z, 2, 0.08, 0.08, 0.08, 0.01);
     }
 
-    private static void award(ServerPlayer player, String advancementId, String criterion) {
-        if (player.getServer() == null) return;
-        Advancement advancement = player.getServer().getAdvancements()
+    private static void award(Player player, String advancementId, String criterion) {
+        if (!(player instanceof ServerPlayer serverPlayer) || serverPlayer.getServer() == null) return;
+        Advancement advancement = serverPlayer.getServer().getAdvancements()
                 .getAdvancement(new ResourceLocation(GenesisMod.MODID, advancementId));
         if (advancement != null) serverPlayer.getAdvancements().award(advancement, criterion);
     }

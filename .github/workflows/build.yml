@@ -18,7 +18,9 @@ jobs:
       - name: Restore project files from bootstrap bundle
         run: |
           if [ -f source_bundle.b64 ]; then
+            cp .github/workflows/build.yml /tmp/genesis-build.yml
             base64 --decode source_bundle.b64 | tar -xz
+            cp /tmp/genesis-build.yml .github/workflows/build.yml
             rm source_bundle.b64
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

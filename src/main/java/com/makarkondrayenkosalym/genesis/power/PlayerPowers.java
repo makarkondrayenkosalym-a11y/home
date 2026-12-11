@@ -92,7 +92,7 @@ public final class PlayerPowers {
         data.putBoolean(THERMAL, false);
         data.putBoolean(SPEED, false);
         data.putInt(UTILITY, 0);
-        data.putFloat(ORIGINAL_FLY_SPEED, player.getAbilities().flyingSpeed);
+        data.putFloat(ORIGINAL_FLY_SPEED, player.getAbilities().getFlyingSpeed());
         applyPermanentStats(player);
         player.setHealth(player.getMaxHealth());
 
@@ -175,20 +175,20 @@ public final class PlayerPowers {
         CompoundTag data = player.getPersistentData();
         data.putBoolean(FLIGHT, enabled);
         if (!data.contains(ORIGINAL_FLY_SPEED)) {
-            data.putFloat(ORIGINAL_FLY_SPEED, player.getAbilities().flyingSpeed);
+            data.putFloat(ORIGINAL_FLY_SPEED, player.getAbilities().getFlyingSpeed());
         }
         var abilities = player.getAbilities();
         if (enabled) {
             abilities.mayfly = true;
             abilities.flying = true;
-            abilities.flyingSpeed = data.getBoolean(BOOST) ? BOOST_FLIGHT_SPEED : CREATIVE_FLIGHT_SPEED;
+            abilities.setFlyingSpeed(data.getBoolean(BOOST) ? BOOST_FLIGHT_SPEED : CREATIVE_FLIGHT_SPEED);
             award(player, "first_flight", "first_flight");
             player.displayClientMessage(Component.translatable("message.genesis.flight_on"), true);
         } else {
             data.putBoolean(BOOST, false);
             abilities.flying = false;
             if (!abilities.instabuild && !player.isSpectator()) abilities.mayfly = false;
-            abilities.flyingSpeed = data.getFloat(ORIGINAL_FLY_SPEED);
+            abilities.setFlyingSpeed(data.getFloat(ORIGINAL_FLY_SPEED));
             player.displayClientMessage(Component.translatable("message.genesis.flight_off"), true);
         }
         player.onUpdateAbilities();
@@ -389,7 +389,7 @@ public final class PlayerPowers {
         } else if (data.getBoolean(BOOST)) {
             data.putBoolean(BOOST, false);
             if (data.contains(ORIGINAL_FLY_SPEED)) {
-                abilities.flyingSpeed = data.getFloat(ORIGINAL_FLY_SPEED);
+                abilities.setFlyingSpeed(data.getFloat(ORIGINAL_FLY_SPEED));
                 if (player instanceof ServerPlayer serverPlayer) serverPlayer.onUpdateAbilities();
             }
         }
@@ -606,7 +606,7 @@ public final class PlayerPowers {
         if (player.getServer() == null) return;
         Advancement advancement = player.getServer().getAdvancements()
                 .getAdvancement(new ResourceLocation(GenesisMod.MODID, advancementId));
-        if (advancement != null) player.getAdvancements().award(advancement, criterion);
+        if (advancement != null) serverPlayer.getAdvancements().award(advancement, criterion);
     }
 
     public static void awardSuperJump(Player player) {
